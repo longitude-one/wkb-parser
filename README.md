@@ -24,7 +24,18 @@ Parser library for 2D, 3D, and 4D Open Geospatial Consortium (OGC) WKB or PostGI
 composer require longitude-one/wkb-parser
 ```
 
+## Migrate to Spatial Decoder
+
+For applications that read WKB, we recommend migrating to
+[Spatial Decoder](https://github.com/longitude-one/spatial-decoder). Its
+configurable WKB strategy can return Geometry or Geography objects, either
+mutable or immutable. Get started with the [WKB migration guide](MIGRATION.md).
+
 ## Usage
+
+Existing applications can continue to use WKB Parser. Deprecation is planned
+for January 2027, with security fixes through 31 December 2027, when support
+ends. See the [WKB Parser roadmap](https://github.com/longitude-one/spatial-docs/blob/main/docs/wkb-parser/index.md).
 
 There are two use patterns for the parser. The value to be parsed can be passed into the constructor, then parse()
 called on the returned ```Parser``` object:
