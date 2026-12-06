@@ -1,0 +1,17 @@
+name: LongitudeOne WKB Parser source rules
+description: Checks the WKB Parser library code.
+rules:
+  - ref: rulesets/unusedcode.xml
+    exclude:
+      # PHPMD does not detect how the onWarning private method is called.
+      - UnusedPrivateMethod
+  - ref: rulesets/codesize.xml
+    exclude:
+      - ExcessiveClassComplexity
+  - ref: rulesets/codesize.xml/ExcessiveClassComplexity
+    properties:
+      # Retain the existing complexity limit for Parser.
+      maximum: 69
+  - ref: rulesets/naming.xml
+  - ref: rulesets/controversial.xml
+  - ref: rulesets/design.xml

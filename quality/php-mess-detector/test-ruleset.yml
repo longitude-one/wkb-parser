@@ -1,0 +1,13 @@
+name: LongitudeOne WKB Parser test rules
+description: Checks the WKB Parser test code.
+rules:
+  - ref: rulesets/unusedcode.xml
+  - ref: rulesets/codesize.xml
+    exclude:
+      # ParserTest contains many test methods and large data providers.
+      - ExcessiveClassLength
+      - ExcessiveMethodLength
+      - TooManyPublicMethods
+  - ref: rulesets/naming.xml
+  - ref: rulesets/controversial.xml
+  - ref: rulesets/design.xml
