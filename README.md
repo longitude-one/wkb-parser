@@ -24,18 +24,32 @@ Parser library for 2D, 3D, and 4D Open Geospatial Consortium (OGC) WKB or PostGI
 composer require longitude-one/wkb-parser
 ```
 
+## Support schedule for WKB Parser 3.x
+
+The end dates in this schedule are inclusive.
+
+| Period | Maintenance |
+| --- | --- |
+| Through December 31, 2026 | Feature updates and non-security bug fixes |
+| January 1 through December 31, 2027 | Security fixes only |
+| From January 1, 2028 | End of support |
+
+See the [WKB Parser roadmap](https://www.longitude-one.fr/wkb-parser/index.html).
+Repository archival is a separate decision based on replacement availability
+and any remaining migration gaps.
+
 ## Migrate to Spatial Decoder
 
-For applications that read WKB, we recommend migrating to
-[Spatial Decoder](https://github.com/longitude-one/spatial-decoder). Its
-configurable WKB strategy can return Geometry or Geography objects, either
-mutable or immutable. Get started with the [WKB migration guide](MIGRATION.md).
+Plain WKB decoding is available in the
+[Spatial Decoder 1.0.0-RC.0 prerelease].
+Start with the [WKB migration guide](MIGRATION.md) for PHP requirements, examples
+and guidance for EWKB inputs. See the [Spatial Decoder WKB Epic]
+for implementation and compatibility details.
+
+[Spatial Decoder 1.0.0-RC.0 prerelease]: https://github.com/longitude-one/spatial-decoder/releases/tag/1.0.0-RC.0
+[Spatial Decoder WKB Epic]: https://github.com/longitude-one/spatial-decoder/issues/5
 
 ## Usage
-
-Existing applications can continue to use WKB Parser. Deprecation is planned
-for January 2027, with security fixes through 31 December 2027, when support
-ends. See the [WKB Parser roadmap](https://github.com/longitude-one/spatial-docs/blob/main/docs/wkb-parser/index.md).
 
 There are two use patterns for the parser. The value to be parsed can be passed into the constructor, then parse()
 called on the returned ```Parser``` object:

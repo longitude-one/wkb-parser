@@ -1,8 +1,10 @@
 # Migrate WKB parsing to Spatial Decoder
 
 Replace `Parser::parse()` with `Decoder::decode()` when your application reads
-WKB and needs Spatial Types objects. These examples use `wkb-parser` `3.0.1`
-and `spatial-decoder` `1.0.0-RC.0` in separate Composer projects.
+plain WKB and needs Spatial Types objects. For PostGIS EWKB inputs, review
+the separate [EWKB subset] before migrating. These examples use `wkb-parser`
+`3.0.1` and the `spatial-decoder` `1.0.0-RC.0` prerelease in separate Composer
+projects.
 
 Both examples read `point.wkb`, a binary file containing one WKB point at
 `(1, -2)`. To create the sample file, run this command in each project
@@ -123,11 +125,12 @@ WKB strategy. Spatial Decoder provides separate strategies for the documented
 compatibility inventory contains no MySQL wrapper fixtures and does not establish
 EWKB compatibility with the separate strategy.
 
-See the Spatial Docs [WKB usage guide] for a runnable example and the
-[WKB reference] for the type and dimension matrix, byte order and empty values.
+The Spatial Docs development site provides a runnable example in the
+[WKB usage guide] and the type and dimension matrix, byte order and empty
+values in the [WKB reference].
 
 [historical compatibility inventory]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/tests/Legacy/WkbParser/README.md
 [EWKB subset]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/docs/decoding.md#ewkb-decoding
 [MySQL profile]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/docs/decoding.md#mysql-spatial-columns
-[WKB usage guide]: https://github.com/longitude-one/spatial-docs/blob/d576b31c0353a345889ec2d6dc00c33a2c0bfa8a/docs/spatial-decoder/v1/wkb-decoding.md#decode-a-point
-[WKB reference]: https://github.com/longitude-one/spatial-docs/blob/d576b31c0353a345889ec2d6dc00c33a2c0bfa8a/docs/spatial-decoder/v1/wkb-decoding.md#supported-types-and-coordinate-layouts
+[WKB usage guide]: https://longitude-one.github.io/spatial-docs/spatial-decoder/v1/wkb-decoding.html#decode-a-point
+[WKB reference]: https://longitude-one.github.io/spatial-docs/spatial-decoder/v1/wkb-decoding.html#supported-types-and-coordinate-layouts
