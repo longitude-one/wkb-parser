@@ -7,6 +7,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
+- Announce the WKB Parser 3.x support schedule. Feature updates and
+  non-security bug fixes end on December 31, 2026. Security fixes continue
+  through December 31, 2027, inclusive. The [migration guide](MIGRATION.md)
+  covers plain WKB decoding with the Spatial Decoder 1.0.0-RC.0 prerelease.
+
 ### Removed
 
 ## [2.3.0] - 2016-05-22
