@@ -3,8 +3,7 @@
 Replace `Parser::parse()` with `Decoder::decode()` when your application reads
 plain WKB and needs Spatial Types objects. For PostGIS EWKB inputs, review
 the separate [EWKB subset] before migrating. These examples use `wkb-parser`
-`3.0.1` and the `spatial-decoder` `1.0.0-RC.0` prerelease in separate Composer
-projects.
+`3.0.1` and stable Spatial Decoder `1.0.0` in separate Composer projects.
 
 Both examples read `point.wkb`, a binary file containing one WKB point at
 `(1, -2)`. To create the sample file, run this command in each project
@@ -38,12 +37,11 @@ echo json_encode($result), PHP_EOL;
 
 ## After with Spatial Decoder
 
-Use PHP 8.4 or later and install the Decoder and its Spatial Types release
-candidate. Requiring Spatial Types explicitly allows Composer to select the
-release candidate in a project that uses the default stable minimum.
+Use PHP 8.4 or later within PHP 8.x. Composer installs the required Spatial
+Types dependency.
 
 ```bash
-composer require longitude-one/spatial-decoder:1.0.0-RC.0 'longitude-one/spatial-types:^1.0.0-RC.1'
+composer require longitude-one/spatial-decoder:1.0.0
 ```
 
 ```php
@@ -86,9 +84,9 @@ Reuse the same Decoder for successive geometries, including after a failed call.
 The default strategy builds immutable Geometry objects. Pass `['mutable' => true]`
 to `WkbDecoderStrategy` when your application needs mutable objects. For Geography,
 pass `['mode' => SpatialModelEnum::GEOGRAPHY]` and import
-`LongitudeOne\Core\Enum\SpatialModelEnum`. Both options can be combined and apply
-to the entire object graph. Selecting Geography preserves coordinate order and
-values and leaves the SRID at `0`. The strategy has no `srid` option.
+`LongitudeOne\SpatialCore\Enum\SpatialModelEnum`. Both options can be combined
+and apply to the entire object graph. Selecting Geography preserves coordinate
+order and values and leaves the SRID at `0`. The strategy has no `srid` option.
 
 ## Update exception handling
 
@@ -107,8 +105,9 @@ exceptions raised during construction, such as when `mode` is a string or
 
 ## Check historical compatibility
 
-The [historical compatibility inventory] covers the test suite from wkb-parser
-commit `86bfca8`, the source of release `3.0.1`.
+The [historical compatibility inventory] records the comparison of the
+wkb-parser `3.0.1` test suite at commit `86bfca8` with Spatial Decoder `1.0.0-RC.0`.
+The counts below refer to that comparison.
 
 | Historical cases | WKB migration behavior |
 | --- | --- |
@@ -130,7 +129,7 @@ The Spatial Docs development site provides a runnable example in the
 values in the [WKB reference].
 
 [historical compatibility inventory]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/tests/Legacy/WkbParser/README.md
-[EWKB subset]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/docs/decoding.md#ewkb-decoding
-[MySQL profile]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/docs/decoding.md#mysql-spatial-columns
+[EWKB subset]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0/docs/decoding.md#ewkb-decoding
+[MySQL profile]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0/docs/decoding.md#mysql-spatial-columns
 [WKB usage guide]: https://longitude-one.github.io/spatial-docs/spatial-decoder/v1/wkb-decoding.html#decode-a-point
 [WKB reference]: https://longitude-one.github.io/spatial-docs/spatial-decoder/v1/wkb-decoding.html#supported-types-and-coordinate-layouts
