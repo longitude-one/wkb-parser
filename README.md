@@ -28,6 +28,8 @@ composer require longitude-one/wkb-parser
 
 The end dates in this schedule are inclusive.
 
+3.x receives security fixes only in 2027. Support for 2.x ended on 31 December 2025.
+
 | Period | Maintenance |
 | --- | --- |
 | Through December 31, 2026 | Feature updates and non-security bug fixes |
@@ -40,13 +42,12 @@ and any remaining migration gaps.
 
 ## Migrate to Spatial Decoder
 
-Plain WKB decoding is available in the
-[Spatial Decoder 1.0.0-RC.0 prerelease].
+Use [Spatial Decoder 1.0.0] or a later 1.x release for new WKB and EWKB integrations.
 Start with the [WKB migration guide](MIGRATION.md) for PHP requirements, examples
 and guidance for EWKB inputs. See the [Spatial Decoder WKB Epic]
 for implementation and compatibility details.
 
-[Spatial Decoder 1.0.0-RC.0 prerelease]: https://github.com/longitude-one/spatial-decoder/releases/tag/1.0.0-RC.0
+[Spatial Decoder 1.0.0]: https://github.com/longitude-one/spatial-decoder/releases/tag/1.0.0
 [Spatial Decoder WKB Epic]: https://github.com/longitude-one/spatial-decoder/issues/5
 
 ## Usage
